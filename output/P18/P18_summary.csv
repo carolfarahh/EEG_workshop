@@ -1,0 +1,21 @@
+Section,Measure,Conventional_CPz,Spatial_LCMV,Unit
+Participant,Source file,18_N400_shifted_ds_reref_ucbip_hpfilt_ica_corr_cbip_elist_bins_epoch_interp_ar.set,18_N400_shifted_ds_reref_ucbip_hpfilt_ica_corr_cbip_elist_bins_epoch_interp_ar.set,
+Participant,Included in group statistics,yes,yes,
+Trials,Trials recorded,114,114,count
+Trials,Trials rejected (artifacts),5,5,count
+Trials,Percent rejected,4.39,4.39,%
+Trials,Related trials (accepted),54,54,count
+Trials,Unrelated trials (accepted),55,55,count
+Trials,Total trials (accepted),109,109,count
+Amplitude 300-500 ms,Related mean amplitude,-1.2577,5.2806,uV (LCMV: uV-equivalent)
+Amplitude 300-500 ms,Unrelated mean amplitude,-9.2348,-2.6965,uV (LCMV: uV-equivalent)
+Amplitude 300-500 ms,N400 effect (Unrelated - Related),-7.9771,-7.9771,uV (LCMV: uV-equivalent)
+Noise,Baseline RMS (-200 to 0 ms),8.875,4.7209,uV (LCMV: uV-equivalent)
+Noise,"Single-trial SD, Related",7.2807,4.8439,uV (LCMV: uV-equivalent)
+Noise,"Single-trial SD, Unrelated",5.4604,3.872,uV (LCMV: uV-equivalent)
+Precision,"SME, Related",0.9908,0.6592,uV (LCMV: uV-equivalent)
+Precision,"SME, Unrelated",0.7363,0.5221,uV (LCMV: uV-equivalent)
+Precision,"SME, N400 effect",1.2344,0.8409,uV (LCMV: uV-equivalent)
+Effect size,SNR (|N400 effect| / baseline RMS),0.8988,1.6897,ratio
+Effect size,Cohen's d (positive = expected N400),1.2412,1.8211,d
+Effect size,|N400 effect| / SME,6.4623,9.4864,ratio
