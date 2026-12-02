@@ -216,6 +216,14 @@ def process_participant(folder: Path) -> dict:
         "LCMV": calculate_metrics(slcmv_related, slcmv_unrelated, n400_mask, baseline_mask),
     }
 
+    # Standard error across trials at every time point; the difference SEM assumes
+    # independent trials in the two conditions (same assumption as SME_difference).
+    def sem(x):
+        return x.std(axis=0, ddof=1) / np.sqrt(len(x))
+
+    cpz_sem_r, cpz_sem_u = sem(X_related[:, cpz_idx]), sem(X_unrelated[:, cpz_idx])
+    lcmv_sem_r, lcmv_sem_u = sem(slcmv_related), sem(slcmv_unrelated)
+
     waveforms = pd.DataFrame({
         "time_ms": np.round(times * 1000, 3),
         "CPz_related": erp_related[cpz_idx],
@@ -224,6 +232,12 @@ def process_participant(folder: Path) -> dict:
         "LCMV_related": lr,
         "LCMV_unrelated": lu,
         "LCMV_difference": lu - lr,
+        "CPz_related_sem": cpz_sem_r,
+        "CPz_unrelated_sem": cpz_sem_u,
+        "CPz_difference_sem": np.sqrt(cpz_sem_r ** 2 + cpz_sem_u ** 2),
+        "LCMV_related_sem": lcmv_sem_r,
+        "LCMV_unrelated_sem": lcmv_sem_u,
+        "LCMV_difference_sem": np.sqrt(lcmv_sem_r ** 2 + lcmv_sem_u ** 2),
     })
 
     return {
@@ -310,23 +324,51 @@ def write_participant_graphs(pid: str, r: dict, pdir: Path):
     fig.savefig(pdir / f"{pid}_3_residual_variability.png", dpi=130)
     plt.close(fig)
 
-    # 4. Average waveforms, CPz vs LCMV (notebook section 7)
-    fig, axes = plt.subplots(1, 2, figsize=(14, 5), sharey=True)
-    t = r["waveforms"]["time_ms"]
-    for ax, method in zip(axes, METHODS):
-        ax.plot(t, r["waveforms"][f"{method}_related"], label="Related")
-        ax.plot(t, r["waveforms"][f"{method}_unrelated"], label="Unrelated")
-        ax.plot(t, r["waveforms"][f"{method}_difference"], label="Difference", linestyle="--")
-        ax.axvspan(300, 500, color="gray", alpha=0.15)
-        ax.axvline(0, color="black", linestyle="--")
-        ax.axhline(0, color="black", linewidth=0.5)
-        ax.set_title(f"{pid}: {METHODS[method]}")
-        ax.set_xlabel("Time (ms)")
-        ax.legend()
-    axes[0].set_ylabel("Amplitude (µV-equivalent)")
-    fig.tight_layout()
+    # 4. Average waveforms, CPz vs LCMV (notebook section 7), with SEM bands across trials
+    fig = plot_waveforms_with_error(
+        r["waveforms"], f"{pid}: CPz vs LCMV",
+        "Shaded bands: ±1 SEM across trials (difference: √(SEM²rel + SEM²unrel), "
+        "independent trials). Grey window: 300–500 ms N400 window.")
     fig.savefig(pdir / f"{pid}_4_waveforms_CPz_vs_LCMV.png", dpi=130)
     plt.close(fig)
+
+
+# Colours for the waveform plots (conditions, and the two methods in the comparison panel)
+COND_COLORS = {"related": "#257de0", "unrelated": "#f47230", "difference": "#1a1a1a"}
+METHOD_COLORS = {"CPz": "#8a8a8a", "LCMV": "#00a888"}
+
+
+def plot_waveforms_with_error(wf: pd.DataFrame, title: str, note: str):
+    """Three panels: CPz conditions, LCMV conditions, and the two difference waves overlaid.
+    `wf` holds <method>_<condition> means and matching <method>_<condition>_sem columns."""
+    fig, axes = plt.subplots(1, 3, figsize=(20, 5.6), sharey=True)
+    t = wf["time_ms"]
+
+    def band(ax, mean, sem, color, label, ls="-"):
+        ax.fill_between(t, mean - sem, mean + sem, color=color, alpha=0.22, linewidth=0)
+        ax.plot(t, mean, color=color, linestyle=ls, linewidth=1.8, label=label)
+
+    for ax, method in zip(axes[:2], METHODS):
+        for cond, ls in (("related", "-"), ("unrelated", "-"), ("difference", "--")):
+            band(ax, wf[f"{method}_{cond}"], wf[f"{method}_{cond}_sem"], COND_COLORS[cond],
+                 cond.capitalize(), ls)
+        ax.set_title(METHODS[method])
+    for method in METHODS:
+        band(axes[2], wf[f"{method}_difference"], wf[f"{method}_difference_sem"], METHOD_COLORS[method],
+             f"{METHODS[method]} difference")
+    axes[2].set_title("N400 effect (Unrelated − Related): CPz vs LCMV")
+
+    for ax in axes:
+        ax.axvspan(300, 500, color="gray", alpha=0.12)
+        ax.axvline(0, color="black", linestyle="--", linewidth=0.8)
+        ax.axhline(0, color="black", linewidth=0.5)
+        ax.set_xlabel("Time (ms)")
+        ax.legend(frameon=False, fontsize=9)
+    axes[0].set_ylabel("Amplitude (µV-equivalent)")
+    fig.suptitle(title, x=0.01, ha="left", fontsize=13)
+    fig.text(0.01, 0.01, note, fontsize=9, color="#555555", ha="left")
+    fig.tight_layout(rect=[0, 0.04, 1, 0.95])
+    return fig
 
 
 # ----------------------------------------------------------------------------
@@ -362,26 +404,26 @@ def write_group_outputs(done: dict, status: dict, included: list, max_rej: float
     if included:
         t = done[included[0]]["waveforms"]["time_ms"]
         ga = pd.DataFrame({"time_ms": t})
+        plot_wf = pd.DataFrame({"time_ms": t})
+        n_inc = len(included)
         for method in METHODS:
             unit = "uV" if method == "CPz" else "uV_equivalent"
             for cond in ("related", "unrelated", "difference"):
-                ga[f"{method}_{cond}_{unit}"] = np.mean(
-                    [done[p]["waveforms"][f"{method}_{cond}"].to_numpy() for p in included], axis=0)
+                # participants x time; SEM across participants (the difference SEM comes from each
+                # participant's own difference wave, so it is the correct within-subject error)
+                stack = np.array([done[p]["waveforms"][f"{method}_{cond}"].to_numpy() for p in included])
+                mean = stack.mean(axis=0)
+                sem = stack.std(axis=0, ddof=1) / np.sqrt(n_inc) if n_inc > 1 else np.zeros_like(mean)
+                ga[f"{method}_{cond}_{unit}"] = mean
+                ga[f"{method}_{cond}_sem_{unit}"] = sem
+                plot_wf[f"{method}_{cond}"] = mean
+                plot_wf[f"{method}_{cond}_sem"] = sem
         ga.to_csv(out_dir / "group_grand_average_ERP.csv", index=False, float_format="%.4f")
 
-        fig, axes = plt.subplots(1, 2, figsize=(14, 5), sharey=True)
-        for ax, method in zip(axes, METHODS):
-            unit = "uV" if method == "CPz" else "uV_equivalent"
-            for cond, ls in (("related", "-"), ("unrelated", "-"), ("difference", "--")):
-                ax.plot(ga["time_ms"], ga[f"{method}_{cond}_{unit}"], label=cond.capitalize(), linestyle=ls)
-            ax.axvspan(300, 500, color="gray", alpha=0.15)
-            ax.axvline(0, color="black", linestyle="--")
-            ax.axhline(0, color="black", linewidth=0.5)
-            ax.set_title(f"Grand average (N={len(included)}): {METHODS[method]}")
-            ax.set_xlabel("Time (ms)")
-            ax.legend()
-        axes[0].set_ylabel("Amplitude (µV-equivalent)")
-        fig.tight_layout()
+        fig = plot_waveforms_with_error(
+            plot_wf, f"Grand average (N = {n_inc}): CPz vs LCMV",
+            "Shaded bands: ±1 SEM across participants (between-participant variability of each "
+            "participant's average waveform). Grey window: 300–500 ms N400 window.")
         fig.savefig(out_dir / "group_grand_average_ERP.png", dpi=130)
         plt.close(fig)
 

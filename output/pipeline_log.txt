@@ -1,52 +1,52 @@
-2026-12-01 16:27:29,083  INFO    N400 pipeline: 40 participants
-  data: C:\Users\carol\Downloads\EEG workshop\N400_LCMV_project\data\Participants_data
-  out:  C:\Users\carol\Downloads\EEG workshop\N400_LCMV_project\output
+2026-12-02 11:18:01,870  INFO    N400 pipeline: 40 participants
+  data: C:\Users\carol\AppData\Local\Temp\claude\206578d34920218d\0b9bf5cc-7ff1-4cb1-9c8a-e9c0f3d62784\scratchpad\EEG_workshop\data\Participants_data
+  out:  C:\Users\carol\AppData\Local\Temp\claude\206578d34920218d\0b9bf5cc-7ff1-4cb1-9c8a-e9c0f3d62784\scratchpad\EEG_workshop\output
 
-2026-12-01 16:27:29,752  INFO    [ 1/40] P1   ok   trials R/U 48/46  rejected  14.5%  N400 effect  -3.42 uV  SNR CPz 0.28 -> LCMV 0.96
-2026-12-01 16:27:30,300  INFO    [ 2/40] P2   ok   trials R/U 50/56  rejected   1.9%  N400 effect -10.62 uV  SNR CPz 0.90 -> LCMV 1.61
-2026-12-01 16:27:30,869  INFO    [ 3/40] P3   ok   trials R/U 54/58  rejected   5.9%  N400 effect  -9.70 uV  SNR CPz 0.75 -> LCMV 1.46
-2026-12-01 16:27:31,425  INFO    [ 4/40] P4   ok   trials R/U 51/52  rejected   8.8%  N400 effect  -7.95 uV  SNR CPz 1.21 -> LCMV 1.89
-2026-12-01 16:27:31,979  INFO    [ 5/40] P5   ok   trials R/U 53/54  rejected   5.3%  N400 effect  -5.34 uV  SNR CPz 0.58 -> LCMV 1.50
-2026-12-01 16:27:32,521  INFO    [ 6/40] P6   ok   trials R/U 54/57  rejected   0.0%  N400 effect  -6.89 uV  SNR CPz 1.33 -> LCMV 2.12
-2026-12-01 16:27:33,169  INFO    [ 7/40] P7   ok   trials R/U 59/57  rejected   0.9%  N400 effect -15.15 uV  SNR CPz 2.10 -> LCMV 2.76
-2026-12-01 16:27:33,716  INFO    [ 8/40] P8   ok   trials R/U 57/52  rejected   5.2%  N400 effect  -6.98 uV  SNR CPz 0.91 -> LCMV 1.62
-2026-12-01 16:27:34,250  INFO    [ 9/40] P9   ok   trials R/U 37/49  rejected   4.4%  N400 effect  -1.72 uV  SNR CPz 0.29 -> LCMV 1.33
-2026-12-01 16:27:34,789  INFO    [10/40] P10  ok   trials R/U 42/49  rejected  15.7%  N400 effect -11.32 uV  SNR CPz 1.29 -> LCMV 2.00
-2026-12-01 16:27:35,342  INFO    [11/40] P11  ok   trials R/U 49/57  rejected   7.0%  N400 effect -11.80 uV  SNR CPz 2.12 -> LCMV 3.15
-2026-12-01 16:27:35,890  INFO    [12/40] P12  ok   trials R/U 56/50  rejected   6.2%  N400 effect -11.92 uV  SNR CPz 1.52 -> LCMV 2.45
-2026-12-01 16:27:36,454  INFO    [13/40] P13  ok   trials R/U 51/57  rejected   3.6%  N400 effect  -5.87 uV  SNR CPz 0.99 -> LCMV 1.80
-2026-12-01 16:27:37,006  INFO    [14/40] P14  ok   trials R/U 40/50  rejected  18.2%  N400 effect  -5.66 uV  SNR CPz 0.83 -> LCMV 1.97
-2026-12-01 16:27:37,660  INFO    [15/40] P15  ok   trials R/U 48/52  rejected   6.5%  N400 effect  -5.04 uV  SNR CPz 0.85 -> LCMV 1.70
-2026-12-01 16:27:38,233  INFO    [16/40] P16  ok   trials R/U 57/59  rejected   0.9%  N400 effect -10.01 uV  SNR CPz 0.92 -> LCMV 2.39
-2026-12-01 16:27:38,776  INFO    [17/40] P17  ok   trials R/U 49/54  rejected   9.6%  N400 effect  -3.81 uV  SNR CPz 0.50 -> LCMV 1.32
-2026-12-01 16:27:39,318  INFO    [18/40] P18  ok   trials R/U 54/55  rejected   4.4%  N400 effect  -7.98 uV  SNR CPz 0.90 -> LCMV 1.69
-2026-12-01 16:27:39,870  INFO    [19/40] P19  ok   trials R/U 59/57  rejected   2.5%  N400 effect -11.06 uV  SNR CPz 1.28 -> LCMV 2.36
-2026-12-01 16:27:40,431  INFO    [20/40] P20  ok   trials R/U 49/50  rejected   9.2%  N400 effect  -4.02 uV  SNR CPz 0.38 -> LCMV 1.87
-2026-12-01 16:27:40,984  INFO    [21/40] P21  ok   trials R/U 56/53  rejected   6.0%  N400 effect  -5.61 uV  SNR CPz 1.22 -> LCMV 2.00
-2026-12-01 16:27:41,544  INFO    [22/40] P22  ok   trials R/U 55/54  rejected   2.7%  N400 effect  -6.26 uV  SNR CPz 0.90 -> LCMV 1.65
-2026-12-01 16:27:42,200  INFO    [23/40] P23  ok   trials R/U 51/54  rejected  10.3%  N400 effect  -6.73 uV  SNR CPz 0.62 -> LCMV 1.60
-2026-12-01 16:27:42,771  INFO    [24/40] P24  ok   trials R/U 56/58  rejected   0.9%  N400 effect  -4.57 uV  SNR CPz 0.60 -> LCMV 1.25
-2026-12-01 16:27:43,337  INFO    [25/40] P25  ok   trials R/U 47/46  rejected  15.5%  N400 effect  -3.71 uV  SNR CPz 0.24 -> LCMV 1.57
-2026-12-01 16:27:43,891  INFO    [26/40] P26  ok   trials R/U 55/60  rejected   2.5%  N400 effect -10.70 uV  SNR CPz 1.29 -> LCMV 1.91
-2026-12-01 16:27:44,443  INFO    [27/40] P27  ok   trials R/U 53/41  rejected   2.1%  N400 effect  -5.84 uV  SNR CPz 0.73 -> LCMV 1.25
-2026-12-01 16:27:44,993  INFO    [28/40] P28  ok   trials R/U 54/52  rejected   5.4%  N400 effect  -2.46 uV  SNR CPz 0.39 -> LCMV 1.44
-2026-12-01 16:27:45,539  INFO    [29/40] P29  ok   trials R/U 49/50  rejected  15.4%  N400 effect -10.93 uV  SNR CPz 1.20 -> LCMV 2.34
-2026-12-01 16:27:46,095  INFO    [30/40] P30  ok   trials R/U 44/46  rejected  23.7%  N400 effect -11.94 uV  SNR CPz 1.37 -> LCMV 2.12
-2026-12-01 16:27:46,802  INFO    [31/40] P31  ok   trials R/U 51/54  rejected  10.3%  N400 effect  -5.35 uV  SNR CPz 0.85 -> LCMV 2.44
-2026-12-01 16:27:47,389  INFO    [32/40] P32  ok   trials R/U 53/56  rejected   0.0%  N400 effect  -7.07 uV  SNR CPz 1.29 -> LCMV 1.96
-2026-12-01 16:27:47,948  INFO    [33/40] P33  ok   trials R/U 56/57  rejected   3.4%  N400 effect  -3.80 uV  SNR CPz 0.45 -> LCMV 1.63
-2026-12-01 16:27:48,505  INFO    [34/40] P34  ok   trials R/U 58/55  rejected   2.6%  N400 effect  -7.94 uV  SNR CPz 0.78 -> LCMV 1.96
-2026-12-01 16:27:49,051  INFO    [35/40] P35  ok   trials R/U 52/47  rejected   5.7%  N400 effect -12.16 uV  SNR CPz 2.12 -> LCMV 3.55
-2026-12-01 16:27:49,611  INFO    [36/40] P36  ok   trials R/U 54/57  rejected   0.9%  N400 effect  -8.88 uV  SNR CPz 1.44 -> LCMV 2.32
-2026-12-01 16:27:50,170  INFO    [37/40] P37  ok   trials R/U 56/58  rejected   2.6%  N400 effect  -5.97 uV  SNR CPz 0.60 -> LCMV 1.81
-2026-12-01 16:27:50,733  INFO    [38/40] P38  ok   trials R/U 56/57  rejected   0.9%  N400 effect -12.38 uV  SNR CPz 1.31 -> LCMV 2.15
-2026-12-01 16:27:51,405  INFO    [39/40] P39  ok   trials R/U 58/58  rejected   1.7%  N400 effect  -8.20 uV  SNR CPz 0.60 -> LCMV 1.70
-2026-12-01 16:27:51,965  INFO    [40/40] P40  ok   trials R/U 17/20  rejected  65.7%  N400 effect -10.36 uV  SNR CPz 1.22 -> LCMV 2.70   EXCLUDED from group (rejection)
-2026-12-01 16:27:52,133  INFO    
+2026-12-02 11:18:03,371  INFO    [ 1/40] P1   ok   trials R/U 48/46  rejected  14.5%  N400 effect  -3.42 uV  SNR CPz 0.28 -> LCMV 0.96
+2026-12-02 11:18:04,600  INFO    [ 2/40] P2   ok   trials R/U 50/56  rejected   1.9%  N400 effect -10.62 uV  SNR CPz 0.90 -> LCMV 1.61
+2026-12-02 11:18:05,857  INFO    [ 3/40] P3   ok   trials R/U 54/58  rejected   5.9%  N400 effect  -9.70 uV  SNR CPz 0.75 -> LCMV 1.46
+2026-12-02 11:18:06,929  INFO    [ 4/40] P4   ok   trials R/U 51/52  rejected   8.8%  N400 effect  -7.95 uV  SNR CPz 1.21 -> LCMV 1.89
+2026-12-02 11:18:08,127  INFO    [ 5/40] P5   ok   trials R/U 53/54  rejected   5.3%  N400 effect  -5.34 uV  SNR CPz 0.58 -> LCMV 1.50
+2026-12-02 11:18:09,208  INFO    [ 6/40] P6   ok   trials R/U 54/57  rejected   0.0%  N400 effect  -6.89 uV  SNR CPz 1.33 -> LCMV 2.12
+2026-12-02 11:18:10,268  INFO    [ 7/40] P7   ok   trials R/U 59/57  rejected   0.9%  N400 effect -15.15 uV  SNR CPz 2.10 -> LCMV 2.76
+2026-12-02 11:18:11,430  INFO    [ 8/40] P8   ok   trials R/U 57/52  rejected   5.2%  N400 effect  -6.98 uV  SNR CPz 0.91 -> LCMV 1.62
+2026-12-02 11:18:12,637  INFO    [ 9/40] P9   ok   trials R/U 37/49  rejected   4.4%  N400 effect  -1.72 uV  SNR CPz 0.29 -> LCMV 1.33
+2026-12-02 11:18:13,910  INFO    [10/40] P10  ok   trials R/U 42/49  rejected  15.7%  N400 effect -11.32 uV  SNR CPz 1.29 -> LCMV 2.00
+2026-12-02 11:18:15,047  INFO    [11/40] P11  ok   trials R/U 49/57  rejected   7.0%  N400 effect -11.80 uV  SNR CPz 2.12 -> LCMV 3.15
+2026-12-02 11:18:16,605  INFO    [12/40] P12  ok   trials R/U 56/50  rejected   6.2%  N400 effect -11.92 uV  SNR CPz 1.52 -> LCMV 2.45
+2026-12-02 11:18:17,945  INFO    [13/40] P13  ok   trials R/U 51/57  rejected   3.6%  N400 effect  -5.87 uV  SNR CPz 0.99 -> LCMV 1.80
+2026-12-02 11:18:19,307  INFO    [14/40] P14  ok   trials R/U 40/50  rejected  18.2%  N400 effect  -5.66 uV  SNR CPz 0.83 -> LCMV 1.97
+2026-12-02 11:18:20,636  INFO    [15/40] P15  ok   trials R/U 48/52  rejected   6.5%  N400 effect  -5.04 uV  SNR CPz 0.85 -> LCMV 1.70
+2026-12-02 11:18:22,092  INFO    [16/40] P16  ok   trials R/U 57/59  rejected   0.9%  N400 effect -10.01 uV  SNR CPz 0.92 -> LCMV 2.39
+2026-12-02 11:18:23,428  INFO    [17/40] P17  ok   trials R/U 49/54  rejected   9.6%  N400 effect  -3.81 uV  SNR CPz 0.50 -> LCMV 1.32
+2026-12-02 11:18:24,566  INFO    [18/40] P18  ok   trials R/U 54/55  rejected   4.4%  N400 effect  -7.98 uV  SNR CPz 0.90 -> LCMV 1.69
+2026-12-02 11:18:25,697  INFO    [19/40] P19  ok   trials R/U 59/57  rejected   2.5%  N400 effect -11.06 uV  SNR CPz 1.28 -> LCMV 2.36
+2026-12-02 11:18:27,020  INFO    [20/40] P20  ok   trials R/U 49/50  rejected   9.2%  N400 effect  -4.02 uV  SNR CPz 0.38 -> LCMV 1.87
+2026-12-02 11:18:28,179  INFO    [21/40] P21  ok   trials R/U 56/53  rejected   6.0%  N400 effect  -5.61 uV  SNR CPz 1.22 -> LCMV 2.00
+2026-12-02 11:18:29,376  INFO    [22/40] P22  ok   trials R/U 55/54  rejected   2.7%  N400 effect  -6.26 uV  SNR CPz 0.90 -> LCMV 1.65
+2026-12-02 11:18:30,555  INFO    [23/40] P23  ok   trials R/U 51/54  rejected  10.3%  N400 effect  -6.73 uV  SNR CPz 0.62 -> LCMV 1.60
+2026-12-02 11:18:31,620  INFO    [24/40] P24  ok   trials R/U 56/58  rejected   0.9%  N400 effect  -4.57 uV  SNR CPz 0.60 -> LCMV 1.25
+2026-12-02 11:18:32,681  INFO    [25/40] P25  ok   trials R/U 47/46  rejected  15.5%  N400 effect  -3.71 uV  SNR CPz 0.24 -> LCMV 1.57
+2026-12-02 11:18:33,913  INFO    [26/40] P26  ok   trials R/U 55/60  rejected   2.5%  N400 effect -10.70 uV  SNR CPz 1.29 -> LCMV 1.91
+2026-12-02 11:18:35,390  INFO    [27/40] P27  ok   trials R/U 53/41  rejected   2.1%  N400 effect  -5.84 uV  SNR CPz 0.73 -> LCMV 1.25
+2026-12-02 11:18:36,692  INFO    [28/40] P28  ok   trials R/U 54/52  rejected   5.4%  N400 effect  -2.46 uV  SNR CPz 0.39 -> LCMV 1.44
+2026-12-02 11:18:37,765  INFO    [29/40] P29  ok   trials R/U 49/50  rejected  15.4%  N400 effect -10.93 uV  SNR CPz 1.20 -> LCMV 2.34
+2026-12-02 11:18:38,949  INFO    [30/40] P30  ok   trials R/U 44/46  rejected  23.7%  N400 effect -11.94 uV  SNR CPz 1.37 -> LCMV 2.12
+2026-12-02 11:18:40,084  INFO    [31/40] P31  ok   trials R/U 51/54  rejected  10.3%  N400 effect  -5.35 uV  SNR CPz 0.85 -> LCMV 2.44
+2026-12-02 11:18:41,127  INFO    [32/40] P32  ok   trials R/U 53/56  rejected   0.0%  N400 effect  -7.07 uV  SNR CPz 1.29 -> LCMV 1.96
+2026-12-02 11:18:42,333  INFO    [33/40] P33  ok   trials R/U 56/57  rejected   3.4%  N400 effect  -3.80 uV  SNR CPz 0.45 -> LCMV 1.63
+2026-12-02 11:18:43,801  INFO    [34/40] P34  ok   trials R/U 58/55  rejected   2.6%  N400 effect  -7.94 uV  SNR CPz 0.78 -> LCMV 1.96
+2026-12-02 11:18:45,042  INFO    [35/40] P35  ok   trials R/U 52/47  rejected   5.7%  N400 effect -12.16 uV  SNR CPz 2.12 -> LCMV 3.55
+2026-12-02 11:18:46,281  INFO    [36/40] P36  ok   trials R/U 54/57  rejected   0.9%  N400 effect  -8.88 uV  SNR CPz 1.44 -> LCMV 2.32
+2026-12-02 11:18:47,541  INFO    [37/40] P37  ok   trials R/U 56/58  rejected   2.6%  N400 effect  -5.97 uV  SNR CPz 0.60 -> LCMV 1.81
+2026-12-02 11:18:48,766  INFO    [38/40] P38  ok   trials R/U 56/57  rejected   0.9%  N400 effect -12.38 uV  SNR CPz 1.31 -> LCMV 2.15
+2026-12-02 11:18:50,041  INFO    [39/40] P39  ok   trials R/U 58/58  rejected   1.7%  N400 effect  -8.20 uV  SNR CPz 0.60 -> LCMV 1.70
+2026-12-02 11:18:51,307  INFO    [40/40] P40  ok   trials R/U 17/20  rejected  65.7%  N400 effect -10.36 uV  SNR CPz 1.22 -> LCMV 2.70   EXCLUDED from group (rejection)
+2026-12-02 11:18:51,803  INFO    
 Done: 40 processed, 0 failed, 39 included in group results.
-2026-12-01 16:27:52,133  INFO    
+2026-12-02 11:18:51,803  INFO    
 LCMV vs CPz, paired, N = 39:
-2026-12-01 16:27:52,134  INFO                     CPz_mean  LCMV_mean      t   p_ttest
+2026-12-02 11:18:51,806  INFO                     CPz_mean  LCMV_mean      t   p_ttest
 Measure                                              
 N400_difference     -7.61      -7.61    NaN       NaN
 Baseline_RMS        8.396      3.933 -11.54 5.508e-14
@@ -54,5 +54,5 @@ SNR                0.9725      1.913   21.6 6.149e-23
 Cohens_d            0.777      1.705  21.89 3.838e-23
 SME_difference      1.922     0.8505 -15.54 4.731e-18
 Effect_to_SME       4.001      8.727  22.21 2.295e-23
-2026-12-01 16:27:52,134  INFO    
-Outputs written to C:\Users\carol\Downloads\EEG workshop\N400_LCMV_project\output
+2026-12-02 11:18:51,806  INFO    
+Outputs written to C:\Users\carol\AppData\Local\Temp\claude\206578d34920218d\0b9bf5cc-7ff1-4cb1-9c8a-e9c0f3d62784\scratchpad\EEG_workshop\output

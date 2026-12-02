@@ -1,5 +1,5 @@
 Measure,N,CPz_mean,CPz_SD,LCMV_mean,LCMV_SD,Mean_difference_LCMV_minus_CPz,t,df,p_ttest,W,p_wilcoxon,Note
-N400_difference,39,-7.60959,3.26613,-7.60959,3.26613,5.23798e-16,,38,,,,identical by construction (unit gain on the fitted template)
+N400_difference,39,-7.60959,3.26613,-7.60959,3.26613,6.6044e-16,,38,,,,identical by construction (unit gain on the fitted template)
 Baseline_RMS,39,8.39625,2.51724,3.93292,1.28676,-4.46333,-11.5403,38,5.50803e-14,0,3.63798e-12,
 SNR,39,0.972473,0.485862,1.91263,0.518593,0.940153,21.5959,38,6.14853e-23,0,3.63798e-12,
 Cohens_d,39,0.776996,0.290806,1.70473,0.33826,0.927734,21.8867,38,3.83759e-23,0,3.63798e-12,

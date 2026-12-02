@@ -9,6 +9,8 @@ Does a participant-specific spatial filter (sensor-space LCMV) measure the N400 
 | `data/Participants_data/P1` … `P40` | Preprocessed, epoched EEG for each participant (`*_ar.set` + `.fdt`, ERPLAB/EEGLAB format), from ERP CORE. Stored with Git LFS. |
 | `notebooks/eeg_n400_corrected.ipynb` | The single-participant analysis (participant 1) that the pipeline is based on |
 | `pipeline/n400_lcmv_pipeline.py` | Runs the notebook's analysis on every participant and builds the group results |
+| `analysis/` | Follow-up group analyses run after the pipeline (see below) |
+| `erplab/` | ERPLAB ERPsets (`.erp`) for participants 1 and 2. Stored with Git LFS. |
 | `output/` | Results of the latest run (see below) |
 
 ## Running the pipeline
@@ -34,14 +36,29 @@ Each participant gets a folder, `output/P1/` … `output/P40/`:
 - `P1_1_spatial_template_topomap.png`: scalp distribution of the N400 effect
 - `P1_2_covariance_matrix.png`: regularized residual covariance used by LCMV
 - `P1_3_residual_variability.png`: trial-by-trial residual SD of the noisiest channel
-- `P1_4_waveforms_CPz_vs_LCMV.png`: average waveforms for both methods
+- `P1_4_waveforms_CPz_vs_LCMV.png`: average waveforms for both methods, plus the two N400 difference waves overlaid. Shaded bands are ±1 SEM across trials (for the difference wave, √(SEM²related + SEM²unrelated)).
 
 Group files:
 
 - `group_ERP_summary.csv`: every participant's values for each method, plus group mean, SD and SEM
-- `group_grand_average_ERP.csv` / `.png`: grand-average waveforms for each method and condition
+- `group_grand_average_ERP.csv` / `.png`: grand-average waveforms for each method and condition, with ±1 SEM across participants (`_sem` columns in the CSV)
 - `group_statistics.csv`: paired LCMV-versus-CPz tests (t-test and Wilcoxon)
 - `pipeline_log.txt`: run log
+
+## Follow-up analyses
+
+Run these after the pipeline. Each one writes to `output/`.
+
+```
+python analysis/snr_delta_plot.py        # needs output/group_ERP_summary.csv
+python analysis/group_topography.py      # reloads the data
+python analysis/method_comparison.py     # reloads the data
+```
+
+- `group_SNR_delta_distribution.png`: SNR for each participant under both methods, the distribution of the LCMV − CPz difference, and a normal Q–Q plot of it, on raw and log scales, with Shapiro–Wilk, paired t and Wilcoxon results. The differences are right-skewed, so the Wilcoxon (or sign) test is the safer one to report.
+- `group_topography_300-500ms.png` (+ `.npz` with the per-participant channel values): grand-average scalp maps for Related, Unrelated and the N400 effect, and a channel-by-channel t-map (one-sample t-test, Bonferroni over 28 channels)
+- `group_topography_CPz_vs_LCMV.png`: the traditional method (N400 effect map, read at CPz only) next to the LCMV spatial filter weights and activation pattern, averaged across participants
+- `method_difference_per_participant.csv`: each participant's SNR, Cohen's d, baseline noise and SME under both methods, with the gains, sorted by SNR gain (+ `method_topographies.npz` with each participant's template and LCMV weights)
 
 ## Analysis settings
 
